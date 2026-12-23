@@ -1,0 +1,207 @@
+{
+  "name": "novel-reader",
+  "displayName": "码间阅读",
+  "description": "一款轻量级的 VS Code 小说阅读器",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.127.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "novelReader",
+          "name": "码间阅读",
+          "type": "webview",
+          "visibility": "collapsed",
+          "contextualTitle": "码间阅读"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "novel-reader.back",
+        "title": "返回书架",
+        "category": "码间阅读",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "novel-reader.toc",
+        "title": "目录",
+        "category": "码间阅读",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "novel-reader.resume",
+        "title": "返回正文",
+        "category": "码间阅读",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "novel-reader.jump",
+        "title": "跳转到进度",
+        "category": "码间阅读"
+      },
+      {
+        "command": "novel-reader.progress",
+        "title": "查看进度",
+        "category": "码间阅读"
+      },
+      {
+        "command": "novel-reader.style",
+        "title": "字号和行距",
+        "category": "码间阅读"
+      },
+      {
+        "command": "novel-reader.encoding",
+        "title": "切换编码",
+        "category": "码间阅读"
+      },
+      {
+        "command": "novel-reader.rules",
+        "title": "重新识别章节",
+        "category": "码间阅读"
+      },
+      {
+        "command": "novel-reader.reload",
+        "title": "重新加载",
+        "category": "码间阅读"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "novel-reader.back",
+          "when": "view == novelReader && novelReader.page == reading",
+          "group": "navigation@0"
+        },
+        {
+          "command": "novel-reader.toc",
+          "when": "view == novelReader && novelReader.page == reading && novelReader.hasChapters",
+          "group": "navigation@1"
+        },
+        {
+          "command": "novel-reader.resume",
+          "when": "view == novelReader && novelReader.page == toc",
+          "group": "navigation@2"
+        },
+        {
+          "command": "novel-reader.jump",
+          "when": "view == novelReader && novelReader.page == reading",
+          "group": "reader@3"
+        },
+        {
+          "command": "novel-reader.progress",
+          "when": "view == novelReader && novelReader.page == reading",
+          "group": "reader@4"
+        },
+        {
+          "command": "novel-reader.style",
+          "when": "view == novelReader && novelReader.page == reading",
+          "group": "reader@5"
+        },
+        {
+          "command": "novel-reader.encoding",
+          "when": "view == novelReader && novelReader.page == reading",
+          "group": "reader@6"
+        },
+        {
+          "command": "novel-reader.rules",
+          "when": "view == novelReader && novelReader.page == reading",
+          "group": "reader@7"
+        },
+        {
+          "command": "novel-reader.reload",
+          "when": "view == novelReader && novelReader.page == reading",
+          "group": "reader@8"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "novel-reader.back",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.toc",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.resume",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.jump",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.progress",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.style",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.encoding",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.rules",
+          "when": "false"
+        },
+        {
+          "command": "novel-reader.reload",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "码间阅读",
+      "properties": {
+        "novelReader.fontSize": {
+          "type": "number",
+          "default": 14,
+          "minimum": 10,
+          "maximum": 32,
+          "scope": "application",
+          "description": "正文字号（像素）"
+        },
+        "novelReader.lineHeight": {
+          "type": "number",
+          "default": 1.7,
+          "minimum": 1.1,
+          "maximum": 3,
+          "scope": "application",
+          "description": "正文行高倍数"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.150.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
